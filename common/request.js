@@ -1,16 +1,17 @@
 // 云对象调用封装：统一注入 uid，统一处理 code/msg 返回约定与错误提示
+// objName/method 仅作为路由参数传给统一入口 qb-api，对外签名保持不变
 export function call(objName, method, payload = {}) {
 	// 净化 payload：去掉 Vue3 响应式 proxy，避免 uniCloud 序列化异常
 	const cleanPayload = JSON.parse(JSON.stringify(payload || {}))
 	return new Promise((resolve, reject) => {
 		uniCloud.callFunction({
-			name: objName,
+			name: 'qb-api',
 			data: {
-				method,
+				method: 'invoke',
 				// 云对象协议要求 params 必须是「位置参数数组」，
 				// 云端会以 method(...params) 展开调用，传普通对象会触发
 				// TypeError: Found non-callable @@iterator
-				params: [{
+				params: [objName, method, {
 					...cleanPayload,
 					uid: uni.getStorageSync('uid') || ''
 				}]

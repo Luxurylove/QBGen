@@ -1,0 +1,9 @@
+{
+	"name": "qb-api",
+	"version": "1.0.0",
+	"description": "题库系统统一入口云对象（合并原 11 个独立云函数，规避按函数叠加的小时级最低消费）",
+	"main": "index.obj.js",
+	"dependencies": {
+		"qb-common": "file:../common/qb-common"
+	}
+}

@@ -7,17 +7,17 @@
 
 				<view class="form-item">
 					<text class="form-label"><text class="req">*</text>试卷标题</text>
-					<input class="form-input" v-model="title" placeholder="如：数据结构单元测试卷" />
+					<input class="form-input" v-model="title" aria-label="试卷标题" placeholder="如：数据结构单元测试卷" />
 				</view>
 
 				<view class="row-2">
 					<view class="form-item">
 						<text class="form-label">考试时长（分钟）</text>
-						<input class="form-input" type="number" v-model.number="duration" />
+						<input class="form-input" type="number" v-model.number="duration" aria-label="考试时长（分钟）" />
 					</view>
 					<view class="form-item">
 						<text class="form-label">及格分数</text>
-						<input class="form-input" type="number" v-model.number="passScore" />
+						<input class="form-input" type="number" v-model.number="passScore" aria-label="及格分数" />
 					</view>
 				</view>
 
@@ -29,7 +29,11 @@
 							:key="c._id"
 							class="seg-item"
 							:class="{ active: selectedCats.includes(c._id) }"
+							role="button"
+							tabindex="0"
+							:aria-pressed="selectedCats.includes(c._id) ? 'true' : 'false'"
 							@click="toggleCat(c._id)"
+							@keydown.enter="toggleCat(c._id)"
 						>{{ c.name }}</text>
 					</view>
 				</view>
@@ -40,12 +44,12 @@
 						<view class="rule-name">{{ r.name }}</view>
 						<view class="rule-field">
 							<text class="rule-cap">每题</text>
-							<input class="mini-input" type="number" v-model.number="r.score" />
+							<input class="mini-input" type="number" v-model.number="r.score" :aria-label="`${r.name}每题分值`" />
 							<text class="rule-cap">分</text>
 						</view>
 						<view class="rule-field">
 							<text class="rule-cap">数量</text>
-							<input class="mini-input" type="number" v-model.number="r.count" />
+							<input class="mini-input" type="number" v-model.number="r.count" :aria-label="`${r.name}数量`" />
 						</view>
 						<view class="rule-field rule-diff">
 							<text class="rule-cap">难度</text>
@@ -55,7 +59,12 @@
 									:key="i"
 									class="seg-item small"
 									:class="{ active: r.difficulty === i }"
+									role="button"
+									tabindex="0"
+									:aria-pressed="r.difficulty === i ? 'true' : 'false'"
+									:aria-label="`${r.name}难度：${d}`"
 									@click="r.difficulty = i"
+									@keydown.enter="r.difficulty = i"
 								>{{ d }}</text>
 							</view>
 						</view>
@@ -65,9 +74,12 @@
 				<button class="btn-primary gen-btn" @click="onGen(false)">生成试卷预览</button>
 			</view>
 
-			<!-- ===== 缺额警告（暖色） ===== -->
-			<view v-if="shortages.length" class="card warn-card">
-				<view class="warn-title">⚠ 题库题量不足</view>
+			<!-- ===== 缺额警告（暖色，图标 + 文字双重表达） ===== -->
+			<view v-if="shortages.length" class="card warn-card" role="status">
+				<view class="warn-title">
+					<ui-icon name="alert" :size="32" color="var(--qb-warning)" />
+					<text>题库题量不足</text>
+				</view>
 				<view v-for="(s, i) in shortages" :key="i" class="warn-line">
 					{{ s.label }}：需要 {{ s.need }} 道，现有 {{ s.have }} 道
 				</view>
@@ -93,7 +105,12 @@
 					</view>
 				</view>
 
-				<button class="btn-primary gen-btn" :disabled="saving" @click="onSave">保存试卷</button>
+				<button
+					class="btn-primary gen-btn"
+					:disabled="saving"
+					:aria-busy="saving ? 'true' : 'false'"
+					@click="onSave"
+				>{{ saving ? '保存中...' : '保存试卷' }}</button>
 			</view>
 		</view>
 	</pc-layout>
@@ -188,50 +205,62 @@ async function onSave() {
 .row-2 {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 0 24rpx;
+	gap: 0 var(--qb-sp-5);
 }
 
 /* 分段选择 */
 .seg {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 12rpx;
+	gap: var(--qb-sp-2);
 }
 
 .seg-item {
-	background: #F0F2F5;
-	border-radius: 8rpx;
-	padding: 10rpx 24rpx;
-	font-size: 26rpx;
-	color: #606266;
+	background: var(--qb-neutral-soft);
+	border: 2rpx solid transparent;
+	border-radius: var(--qb-r-sm);
+	padding: 10rpx var(--qb-sp-5);
+	font-size: var(--qb-fs-base);
+	color: var(--qb-text-secondary);
 	cursor: pointer;
+	min-height: 56rpx;
+	box-sizing: border-box;
+	transition: background var(--qb-dur-fast) var(--qb-ease),
+		color var(--qb-dur-fast) var(--qb-ease),
+		border-color var(--qb-dur-fast) var(--qb-ease);
+}
+
+.seg-item:active {
+	border-color: var(--qb-primary-border);
 }
 
 .seg-item.small {
 	padding: 6rpx 18rpx;
-	font-size: 24rpx;
+	font-size: var(--qb-fs-sm);
 }
 
+/* 选中态用深蓝，白字对比 4.9:1（亮蓝上白字仅 3.9:1） */
 .seg-item.active {
-	background: #3B7CFF;
-	color: #fff;
+	background: var(--qb-primary-strong);
+	color: var(--qb-text-inverse);
+	font-weight: 600;
 }
 
 /* 题型规则行 */
 .rule-list {
-	border: 1rpx solid #EBEEF5;
+	border: 1rpx solid var(--qb-border-light);
 	border-radius: 10rpx;
 	overflow: hidden;
-	margin-bottom: 8rpx;
+	margin-bottom: var(--qb-sp-1);
 }
 
 .rule-row {
 	display: grid;
 	grid-template-columns: 150rpx 1fr 1fr 2fr;
 	align-items: center;
-	gap: 20rpx;
-	padding: 20rpx 24rpx;
-	border-bottom: 1rpx solid #F2F4F8;
+	gap: var(--qb-sp-5);
+	padding: var(--qb-sp-5) var(--qb-sp-5);
+	border-bottom: 1rpx solid var(--qb-divider);
 }
 
 .rule-row:last-child {
@@ -240,8 +269,8 @@ async function onSave() {
 
 .rule-name {
 	font-weight: 600;
-	color: #1F2937;
-	font-size: 26rpx;
+	color: var(--qb-text-strong);
+	font-size: var(--qb-fs-base);
 }
 
 .rule-field {
@@ -256,48 +285,62 @@ async function onSave() {
 }
 
 .rule-cap {
-	font-size: 24rpx;
-	color: #909399;
+	font-size: var(--qb-fs-sm);
+	color: var(--qb-text-muted);
 	white-space: nowrap;
 }
 
 .mini-input {
 	width: 90rpx;
-	background: #F4F6FA;
-	border: 1rpx solid #E2E6ED;
-	border-radius: 8rpx;
+	background: var(--qb-bg);
+	border: 2rpx solid var(--qb-border);
+	border-radius: var(--qb-r-sm);
 	text-align: center;
 	padding: 8rpx 0;
-	font-size: 26rpx;
+	font-size: var(--qb-fs-base);
+	color: var(--qb-text-strong);
+	font-variant-numeric: tabular-nums;
+	transition: border-color var(--qb-dur-fast) var(--qb-ease), box-shadow var(--qb-dur-fast) var(--qb-ease);
+}
+
+.mini-input:focus,
+.mini-input:focus-within {
+	border-color: var(--qb-primary);
+	box-shadow: 0 0 0 4rpx var(--qb-primary-glow);
+	outline: none;
 }
 
 /* 大按钮 */
 .gen-btn {
 	width: 100%;
-	height: 84rpx;
-	line-height: 84rpx;
-	border-radius: 12rpx;
-	font-size: 30rpx;
+	min-height: var(--qb-touch);
+	line-height: var(--qb-touch);
+	border-radius: var(--qb-r-md);
+	font-size: var(--qb-fs-lg);
 	font-weight: 600;
-	margin-top: 24rpx;
+	margin-top: var(--qb-sp-5);
 }
 
 /* 缺额警告卡：暖色 */
 .warn-card {
-	background: #FFF8E6;
+	background: var(--qb-warning-soft);
 	border: 1rpx solid #FFE1A3;
 }
 
 .warn-title {
-	color: #E68A00;
+	display: flex;
+	align-items: center;
+	gap: var(--qb-sp-2);
+	color: #B26A00;
 	font-weight: 600;
-	margin-bottom: 12rpx;
+	margin-bottom: var(--qb-sp-2);
 }
 
 .warn-line {
 	color: #B26A00;
-	font-size: 26rpx;
-	margin-bottom: 8rpx;
+	font-size: var(--qb-fs-base);
+	margin-bottom: var(--qb-sp-1);
+	font-variant-numeric: tabular-nums;
 }
 
 /* 预览 */
@@ -305,7 +348,8 @@ async function onSave() {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	gap: 16rpx;
+	gap: var(--qb-sp-3);
+	flex-wrap: wrap;
 }
 
 .preview-head .section-title {
@@ -313,7 +357,7 @@ async function onSave() {
 }
 
 .preview-item {
-	border-top: 1rpx solid #EBEEF5;
+	border-top: 1rpx solid var(--qb-border-light);
 	padding: 22rpx 0;
 }
 
@@ -323,20 +367,20 @@ async function onSave() {
 }
 
 .preview-stem {
-	margin: 12rpx 0;
+	margin: var(--qb-sp-2) 0;
 	line-height: 1.7;
-	color: #1F2937;
+	color: var(--qb-text-strong);
 }
 
 .preview-options {
 	display: flex;
 	flex-direction: column;
-	gap: 8rpx;
+	gap: var(--qb-sp-1);
 }
 
 .option-line {
-	font-size: 25rpx;
-	color: #606266;
+	font-size: var(--qb-fs-sm);
+	color: var(--qb-text-secondary);
 	line-height: 1.6;
 }
 

@@ -244,7 +244,7 @@ async function doSubmit(auto) {
 
 /* 左：答题卡 */
 .q-nav {
-	background: #fff;
+	background: var(--qb-surface);
 	border-radius: 12rpx;
 	padding: 24rpx;
 	box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
@@ -267,20 +267,20 @@ async function doSubmit(auto) {
 	line-height: 60rpx;
 	text-align: center;
 	border-radius: 10rpx;
-	background: #F0F2F5;
+	background: var(--qb-neutral-soft);
 	font-size: 24rpx;
-	color: #606266;
+	color: var(--qb-text-secondary);
 	flex-shrink: 0;
 }
 
 .nav-cell.answered {
 	background: #D6E4FF;
-	color: #3B7CFF;
+	color: var(--qb-primary-strong);
 	font-weight: 600;
 }
 
 .nav-cell.current {
-	outline: 3rpx solid #3B7CFF;
+	outline: 3rpx solid var(--qb-primary);
 }
 
 .nav-legend {
@@ -288,7 +288,7 @@ async function doSubmit(auto) {
 	gap: 18rpx;
 	margin-top: 22rpx;
 	padding-top: 18rpx;
-	border-top: 1rpx solid #F0F2F5;
+	border-top: 1rpx solid var(--qb-neutral-soft);
 }
 
 .lg-item {
@@ -296,7 +296,7 @@ async function doSubmit(auto) {
 	align-items: center;
 	gap: 6rpx;
 	font-size: 20rpx;
-	color: #909399;
+	color: var(--qb-text-muted);
 }
 
 .lg-box {
@@ -305,9 +305,9 @@ async function doSubmit(auto) {
 	border-radius: 4rpx;
 }
 
-.lg-current { outline: 2rpx solid #3B7CFF; background: #F0F2F5; }
+.lg-current { outline: 2rpx solid var(--qb-primary); background: var(--qb-neutral-soft); }
 .lg-answered { background: #D6E4FF; }
-.lg-unanswered { background: #F0F2F5; }
+.lg-unanswered { background: var(--qb-neutral-soft); }
 
 /* 中：题目 */
 .q-tags {
@@ -324,7 +324,7 @@ async function doSubmit(auto) {
 .stem {
 	font-size: 30rpx;
 	line-height: 1.8;
-	color: #1F2937;
+	color: var(--qb-text-strong);
 	margin-bottom: 24rpx;
 }
 
@@ -332,11 +332,11 @@ async function doSubmit(auto) {
 	display: flex;
 	align-items: flex-start;
 	gap: 16rpx;
-	border: 1rpx solid #DCDFE6;
+	border: 1rpx solid var(--qb-border);
 	border-radius: 12rpx;
 	padding: 22rpx 24rpx;
 	margin-bottom: 16rpx;
-	background: #fff;
+	background: var(--qb-surface);
 	transition: all 0.15s ease;
 }
 
@@ -346,9 +346,9 @@ async function doSubmit(auto) {
 	line-height: 44rpx;
 	text-align: center;
 	border-radius: 50%;
-	background: #F0F2F5;
+	background: var(--qb-neutral-soft);
 	font-size: 24rpx;
-	color: #606266;
+	color: var(--qb-text-secondary);
 	flex-shrink: 0;
 }
 
@@ -356,27 +356,27 @@ async function doSubmit(auto) {
 	flex: 1;
 	font-size: 28rpx;
 	line-height: 44rpx;
-	color: #303133;
+	color: var(--qb-text);
 }
 
 .option.active {
-	border-color: #3B7CFF;
-	background: #F0F5FF;
+	border-color: var(--qb-primary-strong);
+	background: var(--qb-primary-soft);
 }
 
 .option.active .opt-key {
-	background: #3B7CFF;
-	color: #fff;
+	background: var(--qb-primary);
+	color: var(--qb-text-inverse);
 }
 
 .option.active .opt-text {
-	color: #3B7CFF;
+	color: var(--qb-primary-strong);
 	font-weight: 500;
 }
 
 @media (min-width: 900px) {
 	.option:hover {
-		border-color: #9FBDFF;
+		border-color: var(--qb-primary-border);
 		cursor: pointer;
 	}
 
@@ -400,20 +400,20 @@ async function doSubmit(auto) {
 /* 右：信息卡 */
 .sc-label {
 	font-size: 22rpx;
-	color: #909399;
+	color: var(--qb-text-muted);
 }
 
 .sc-name {
 	font-size: 27rpx;
 	font-weight: 600;
-	color: #1F2937;
+	color: var(--qb-text-strong);
 	margin-top: 10rpx;
 	line-height: 1.5;
 }
 
 .timer-card {
 	text-align: center;
-	background: linear-gradient(135deg, #3B7CFF, #5A8DFF);
+	background: var(--qb-primary-grad);
 	box-shadow: 0 8rpx 20rpx rgba(59, 124, 255, 0.25);
 }
 
@@ -424,14 +424,14 @@ async function doSubmit(auto) {
 .timer-num {
 	font-size: 60rpx;
 	font-weight: 700;
-	color: #fff;
+	color: var(--qb-text-inverse);
 	font-variant-numeric: tabular-nums;
 	margin-top: 8rpx;
 	line-height: 1.2;
 }
 
 .timer-card.danger {
-	background: linear-gradient(135deg, #F56C6C, #FF8A8A);
+	background: linear-gradient(135deg, var(--qb-danger), #FF8A8A);
 	box-shadow: 0 8rpx 20rpx rgba(245, 108, 108, 0.3);
 }
 
@@ -444,7 +444,7 @@ async function doSubmit(auto) {
 .sc-val {
 	font-size: 26rpx;
 	font-weight: 600;
-	color: #3B7CFF;
+	color: var(--qb-primary-strong);
 }
 
 .sub-score {
@@ -453,7 +453,7 @@ async function doSubmit(auto) {
 
 .prog-track {
 	height: 12rpx;
-	background: #EEF2F7;
+	background: var(--qb-primary-soft);
 	border-radius: 999rpx;
 	overflow: hidden;
 	margin: 14rpx 0 6rpx;
@@ -462,7 +462,7 @@ async function doSubmit(auto) {
 .prog-fill {
 	height: 100%;
 	border-radius: 999rpx;
-	background: linear-gradient(90deg, #3B7CFF, #6B9DFF);
+	background: linear-gradient(90deg, var(--qb-primary), #6B9DFF);
 	transition: width 0.25s ease;
 }
 

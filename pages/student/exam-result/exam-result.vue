@@ -121,11 +121,11 @@ function fmtAnswer(a) {
 }
 
 .is-pass::before {
-	background: linear-gradient(90deg, #19A15F, #48C97F);
+	background: linear-gradient(90deg, var(--qb-success), #48C97F);
 }
 
 .is-fail::before {
-	background: linear-gradient(90deg, #F56C6C, #FF9A9A);
+	background: linear-gradient(90deg, var(--qb-danger), #FF9A9A);
 }
 
 .is-pending::before {
@@ -135,7 +135,7 @@ function fmtAnswer(a) {
 .exam-title {
 	font-weight: 600;
 	font-size: 32rpx;
-	color: #1F2937;
+	color: var(--qb-text-strong);
 	margin-bottom: 24rpx;
 	line-height: 1.4;
 }
@@ -150,28 +150,28 @@ function fmtAnswer(a) {
 	font-size: 96rpx;
 	font-weight: 700;
 	line-height: 1;
-	color: #19A15F;
+	color: var(--qb-success);
 }
 
 .is-fail .big-score .num {
-	color: #F56C6C;
+	color: var(--qb-danger);
 }
 
 .big-score .den {
 	font-size: 26rpx;
-	color: #909399;
+	color: var(--qb-text-muted);
 	margin-left: 8rpx;
 }
 
 .verdict {
 	display: block;
 	font-size: 26rpx;
-	color: #19A15F;
+	color: var(--qb-success);
 	margin-top: 14rpx;
 }
 
 .is-fail .verdict {
-	color: #F56C6C;
+	color: var(--qb-danger);
 }
 
 /* 客观题 / 主观题 / 及格线 三分栏（竖分隔线） */
@@ -180,7 +180,7 @@ function fmtAnswer(a) {
 	justify-content: center;
 	margin-top: 32rpx;
 	padding-top: 28rpx;
-	border-top: 1rpx solid #F0F2F5;
+	border-top: 1rpx solid var(--qb-neutral-soft);
 }
 
 .sub-item {
@@ -192,18 +192,18 @@ function fmtAnswer(a) {
 }
 
 .sub-item + .sub-item {
-	border-left: 1rpx solid #F0F2F5;
+	border-left: 1rpx solid var(--qb-neutral-soft);
 }
 
 .sub-val {
 	font-size: 34rpx;
 	font-weight: 600;
-	color: #303133;
+	color: var(--qb-text);
 }
 
 .sub-label {
 	font-size: 22rpx;
-	color: #909399;
+	color: var(--qb-text-muted);
 }
 
 .pending .wait {
@@ -213,7 +213,7 @@ function fmtAnswer(a) {
 /* 教师评语块 */
 .comment {
 	margin-top: 28rpx;
-	background: #F4F6FA;
+	background: var(--qb-bg);
 	border-radius: 12rpx;
 	padding: 22rpx 24rpx;
 	text-align: left;
@@ -224,12 +224,12 @@ function fmtAnswer(a) {
 
 .comment-label {
 	font-size: 22rpx;
-	color: #909399;
+	color: var(--qb-text-muted);
 }
 
 .comment-text {
 	font-size: 26rpx;
-	color: #606266;
+	color: var(--qb-text-secondary);
 	line-height: 1.7;
 }
 
@@ -254,11 +254,11 @@ function fmtAnswer(a) {
 }
 
 .q-right::before {
-	background: #19A15F;
+	background: var(--qb-success);
 }
 
 .q-wrong::before {
-	background: #F56C6C;
+	background: var(--qb-danger);
 }
 
 .q-head {
@@ -274,7 +274,7 @@ function fmtAnswer(a) {
 .stem {
 	margin: 16rpx 0;
 	line-height: 1.7;
-	color: #1F2937;
+	color: var(--qb-text-strong);
 }
 
 .options {
@@ -291,14 +291,14 @@ function fmtAnswer(a) {
 
 .ua {
 	font-size: 26rpx;
-	color: #606266;
+	color: var(--qb-text-secondary);
 	margin: 8rpx 0;
 	line-height: 1.6;
 }
 
 .ra {
 	font-size: 26rpx;
-	color: #19A15F;
+	color: var(--qb-success);
 	margin: 8rpx 0;
 	line-height: 1.6;
 }
@@ -309,13 +309,13 @@ function fmtAnswer(a) {
 }
 
 .pass {
-	color: #19A15F;
+	color: var(--qb-success);
 	font-weight: 600;
 	font-size: 26rpx;
 }
 
 .fail {
-	color: #F56C6C;
+	color: var(--qb-danger);
 	font-weight: 600;
 	font-size: 26rpx;
 }

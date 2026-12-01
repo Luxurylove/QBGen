@@ -1,6 +1,6 @@
 'use strict';
 // 演示数据初始化：幂等（先清空 8 个集合再写入种子数据）
-const { db, ok, fail } = require('qb-common')
+const { db, ok, fail, checkRole } = require('qb-common')
 const _ = db.command
 
 async function clearAll() {
@@ -16,8 +16,12 @@ async function addOne(coll, doc) {
 }
 
 module.exports = {
-	async run() {
+	async run(params) {
 		try {
+			// 空库放行以便首次引导出管理员账号；已有用户则必须管理员身份，
+			// 否则任何匿名请求都能清库
+			const existing = await db.collection('users').count()
+			if (existing.total > 0) await checkRole(params.uid, ['admin'])
 			await clearAll()
 			const now = Date.now()
 

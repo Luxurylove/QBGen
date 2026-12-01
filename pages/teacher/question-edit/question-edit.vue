@@ -247,11 +247,11 @@ async function onSave() {
 }
 
 .picker-view {
-	background: #fff;
-	border: 1rpx solid #DCDFE6;
+	background: var(--qb-surface);
+	border: 1rpx solid var(--qb-border);
 	border-radius: 10rpx;
 	padding: 16rpx 20rpx;
-	color: #606266;
+	color: var(--qb-text-secondary);
 	font-size: 28rpx;
 }
 
@@ -263,17 +263,17 @@ async function onSave() {
 }
 
 .seg-item {
-	background: #F0F2F5;
+	background: var(--qb-neutral-soft);
 	border-radius: 8rpx;
 	padding: 10rpx 28rpx;
 	font-size: 26rpx;
-	color: #606266;
+	color: var(--qb-text-secondary);
 	cursor: pointer;
 }
 
 .seg-item.active {
-	background: #3B7CFF;
-	color: #fff;
+	background: var(--qb-primary);
+	color: var(--qb-text-inverse);
 }
 
 /* 选项编辑器：行内 字母 + 输入 + 删除 */
@@ -296,8 +296,8 @@ async function onSave() {
 	line-height: 52rpx;
 	text-align: center;
 	border-radius: 8rpx;
-	background: #E8F0FF;
-	color: #3B7CFF;
+	background: var(--qb-primary-soft);
+	color: var(--qb-primary-strong);
 	font-size: 26rpx;
 	font-weight: 600;
 	flex-shrink: 0;

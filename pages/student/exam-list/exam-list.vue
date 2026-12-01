@@ -5,7 +5,9 @@
 		</view>
 
 		<view v-if="list.length === 0" class="card empty-card">
-			<view class="empty-icon">📭</view>
+			<view class="empty-icon">
+				<ui-icon name="inbox" :size="80" />
+			</view>
 			<view class="empty-text">暂无考试安排</view>
 		</view>
 
@@ -41,7 +43,7 @@
 						</view>
 						<view class="vtd col-ops">
 							<button v-if="!e.my_status && e.phase === 'ongoing'" class="btn-primary btn-sm" @click="onEnter(e)">进入考试</button>
-							<text v-if="e.my_status" class="op-link op-view" @click="onView(e)">查看成绩</text>
+							<text v-if="e.my_status" class="op-link op-view" role="button" tabindex="0" @click="onView(e)" @keydown.enter="onView(e)">查看成绩</text>
 							<text v-if="!e.my_status && e.phase !== 'ongoing'" class="muted">—</text>
 						</view>
 					</view>
@@ -106,13 +108,12 @@ async function onView(e) {
 }
 
 .empty-icon {
-	font-size: 80rpx;
-	line-height: 1;
+	margin-bottom: var(--qb-sp-3);
 }
 
 .empty-text {
-	color: #909399;
-	font-size: 26rpx;
-	margin-top: 20rpx;
+	color: var(--qb-text-muted);
+	font-size: var(--qb-fs-base);
+	margin-top: var(--qb-sp-5);
 }
 </style>

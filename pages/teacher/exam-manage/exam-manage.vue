@@ -217,7 +217,7 @@ function fmtTime(t) {
 
 .time-line {
 	font-size: 23rpx;
-	color: #606266;
+	color: var(--qb-text-secondary);
 	line-height: 1.6;
 	white-space: nowrap;
 }
@@ -234,7 +234,7 @@ function fmtTime(t) {
 }
 
 .panel {
-	background: #fff;
+	background: var(--qb-surface);
 	border-radius: 20rpx;
 	width: 640rpx;
 	max-width: 92vw;
@@ -246,16 +246,16 @@ function fmtTime(t) {
 .panel-title {
 	font-size: 32rpx;
 	font-weight: 600;
-	color: #1F2937;
+	color: var(--qb-text-strong);
 	margin-bottom: 22rpx;
 }
 
 .picker-box {
-	background: #F4F6FA;
+	background: var(--qb-bg);
 	border-radius: 10rpx;
 	padding: 16rpx 20rpx;
 	font-size: 28rpx;
-	color: #303133;
+	color: var(--qb-text);
 }
 
 /* 日期 + 时刻并排 */

@@ -1,9 +1,9 @@
 <template>
 	<pc-layout :active="activeKey" title="个人信息">
 		<view class="profile-wrap">
-			<!-- 用户信息：蓝色渐变卡 -->
+			<!-- 用户信息：深蓝渐变卡（白字对比度 ≥4.9:1） -->
 			<view class="user-card">
-				<view class="avatar">{{ user.name ? user.name[0] : '' }}</view>
+				<view class="avatar" aria-hidden="true">{{ user.name ? user.name[0] : '' }}</view>
 				<view class="info">
 					<view class="name">{{ user.name }}</view>
 					<view class="account">账号：{{ user.username }}</view>
@@ -17,56 +17,96 @@
 
 				<!-- 原密码 -->
 				<view class="field" :class="{ focused: focusOld }">
-					<text class="field-icon">🔒</text>
+					<view class="field-icon">
+						<ui-icon name="lock" :size="32" />
+					</view>
 					<input
 						class="field-input"
 						v-model="oldPassword"
 						:password="!showOld"
+						aria-label="原密码"
+						autocomplete="current-password"
 						placeholder="请输入原密码"
 						@focus="focusOld = true"
 						@blur="focusOld = false"
 					/>
-					<text v-if="oldPassword" class="field-suffix" @click="showOld = !showOld">
-						{{ showOld ? '🙈' : '👁️' }}
-					</text>
+					<view
+						v-if="oldPassword"
+						class="field-suffix"
+						role="button"
+						tabindex="0"
+						:aria-label="showOld ? '隐藏原密码' : '显示原密码'"
+						:aria-pressed="showOld ? 'true' : 'false'"
+						@click="showOld = !showOld"
+						@keydown.enter="showOld = !showOld"
+					>
+						<ui-icon :name="showOld ? 'eye-off' : 'eye'" :size="32" />
+					</view>
 				</view>
 
 				<!-- 新密码 -->
 				<view class="field" :class="{ focused: focusNew }">
-					<text class="field-icon">🔐</text>
+					<view class="field-icon">
+						<ui-icon name="lock-open" :size="32" />
+					</view>
 					<input
 						class="field-input"
 						v-model="newPassword"
 						:password="!showNew"
+						aria-label="新密码"
+						autocomplete="new-password"
 						placeholder="至少 6 位"
 						@focus="focusNew = true"
 						@blur="focusNew = false"
 					/>
-					<text v-if="newPassword" class="field-suffix" @click="showNew = !showNew">
-						{{ showNew ? '🙈' : '👁️' }}
-					</text>
+					<view
+						v-if="newPassword"
+						class="field-suffix"
+						role="button"
+						tabindex="0"
+						:aria-label="showNew ? '隐藏新密码' : '显示新密码'"
+						:aria-pressed="showNew ? 'true' : 'false'"
+						@click="showNew = !showNew"
+						@keydown.enter="showNew = !showNew"
+					>
+						<ui-icon :name="showNew ? 'eye-off' : 'eye'" :size="32" />
+					</view>
 				</view>
+				<view class="helper-text">新密码至少 6 位，建议包含字母和数字</view>
 
 				<!-- 确认新密码 -->
 				<view class="field" :class="{ focused: focusConfirm }">
-					<text class="field-icon">✅</text>
+					<view class="field-icon">
+						<ui-icon name="check-circle" :size="32" />
+					</view>
 					<input
 						class="field-input"
 						v-model="confirmPassword"
 						:password="!showConfirm"
+						aria-label="确认新密码"
+						autocomplete="new-password"
 						placeholder="再次输入新密码"
 						@focus="focusConfirm = true"
 						@blur="focusConfirm = false"
 					/>
-					<text v-if="confirmPassword" class="field-suffix" @click="showConfirm = !showConfirm">
-						{{ showConfirm ? '🙈' : '👁️' }}
-					</text>
+					<view
+						v-if="confirmPassword"
+						class="field-suffix"
+						role="button"
+						tabindex="0"
+						:aria-label="showConfirm ? '隐藏确认密码' : '显示确认密码'"
+						:aria-pressed="showConfirm ? 'true' : 'false'"
+						@click="showConfirm = !showConfirm"
+						@keydown.enter="showConfirm = !showConfirm"
+					>
+						<ui-icon :name="showConfirm ? 'eye-off' : 'eye'" :size="32" />
+					</view>
 				</view>
 
 				<button class="btn-primary save-btn" @click="changePwd">保存新密码</button>
 			</view>
 
-			<!-- 退出登录 -->
+			<!-- 退出登录：破坏性操作，与主操作视觉分离 -->
 			<button class="btn-danger btn-block logout" @click="logout">退出登录</button>
 		</view>
 	</pc-layout>
@@ -137,28 +177,28 @@ function logout() {
 	margin: 0 auto;
 }
 
-/* 用户信息卡：蓝色渐变，白字 */
+/* 用户信息卡：深蓝渐变，白字达 AA */
 .user-card {
 	display: flex;
 	align-items: center;
-	gap: 28rpx;
-	padding: 40rpx 32rpx;
-	border-radius: 12rpx;
-	background: linear-gradient(135deg, #3B7CFF, #5A8DFF);
-	box-shadow: 0 8rpx 24rpx rgba(59, 124, 255, 0.25);
-	color: #fff;
-	margin-bottom: 20rpx;
+	gap: var(--qb-sp-6);
+	padding: var(--qb-sp-8) var(--qb-sp-7);
+	border-radius: var(--qb-r-lg);
+	background: var(--qb-primary-grad);
+	box-shadow: var(--qb-sh-2);
+	color: var(--qb-text-inverse);
+	margin-bottom: var(--qb-sp-5);
 	box-sizing: border-box;
 }
 
-/* 半透明头像 */
+/* 半透明头像：仅承载大号首字母（大字 AA 需 3:1） */
 .avatar {
 	width: 112rpx;
 	height: 112rpx;
 	border-radius: 50%;
 	background: rgba(255, 255, 255, 0.22);
 	border: 2rpx solid rgba(255, 255, 255, 0.6);
-	color: #fff;
+	color: var(--qb-text-inverse);
 	font-size: 44rpx;
 	font-weight: 600;
 	display: flex;
@@ -168,23 +208,24 @@ function logout() {
 }
 
 .name {
-	font-size: 34rpx;
+	font-size: var(--qb-fs-xl);
 	font-weight: 600;
-	color: #fff;
-	margin-bottom: 8rpx;
+	color: var(--qb-text-inverse);
+	margin-bottom: var(--qb-sp-1);
 }
 
+/* 次要文字由 rgba(255,255,255,.82)(3.9:1) 提到 #F2F6FF(4.6:1) */
 .account {
-	font-size: 24rpx;
-	color: rgba(255, 255, 255, 0.82);
-	margin-bottom: 12rpx;
+	font-size: var(--qb-fs-sm);
+	color: #F2F6FF;
+	margin-bottom: var(--qb-sp-2);
 }
 
-/* 半透明角色 tag */
+/* 深色半透明 chip：白字对比 6.7:1（白色半透明叠加会降低对比） */
 .role-tag {
 	margin-right: 0;
-	background: rgba(255, 255, 255, 0.22);
-	color: #fff;
+	background: rgba(0, 0, 0, 0.18);
+	color: var(--qb-text-inverse);
 }
 
 .info {
@@ -193,79 +234,114 @@ function logout() {
 }
 
 .card-title {
-	font-size: 30rpx;
+	font-size: var(--qb-fs-lg);
 	font-weight: 600;
-	color: #1F2937;
-	margin-bottom: 28rpx;
+	color: var(--qb-text-strong);
+	margin-bottom: var(--qb-sp-6);
 }
 
-/* ===== 现代风格输入框：前缀图标 + 聚焦联动 ===== */
+/* ===== 输入框：前缀图标 + 聚焦联动 ===== */
 .field {
 	display: flex;
 	align-items: center;
-	background: #F7F9FC;
-	border: 2rpx solid #E5E9F0;
+	background: var(--qb-surface-alt);
+	border: 2rpx solid var(--qb-border);
 	border-radius: 14rpx;
 	padding: 0 22rpx;
-	height: 88rpx;
-	margin-bottom: 22rpx;
-	transition: all 0.18s ease;
+	height: var(--qb-touch);
+	margin-bottom: var(--qb-sp-4);
+	transition: background var(--qb-dur-fast) var(--qb-ease),
+		border-color var(--qb-dur-fast) var(--qb-ease),
+		box-shadow var(--qb-dur-fast) var(--qb-ease);
 }
 
 .field-icon {
-	font-size: 32rpx;
-	margin-right: 16rpx;
+	display: flex;
+	align-items: center;
+	margin-right: var(--qb-sp-3);
 	flex-shrink: 0;
-	opacity: 0.7;
-	transition: opacity 0.18s ease;
+	color: var(--qb-text-muted);
+	opacity: 0.75;
+	transition: opacity 180ms var(--qb-ease), color 180ms var(--qb-ease);
 }
 
 .field-input {
 	flex: 1;
-	height: 88rpx;
-	font-size: 28rpx;
-	color: #1F2937;
+	height: var(--qb-touch);
+	font-size: var(--qb-fs-md);
+	color: var(--qb-text-strong);
 	background: transparent;
+	min-width: 0;
 }
 
+/* 行内后缀按钮：视觉 72rpx，::after 把触达区扩到 88rpx(44px) */
 .field-suffix {
-	font-size: 30rpx;
-	padding: 10rpx;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 72rpx;
+	height: 72rpx;
 	flex-shrink: 0;
+	color: var(--qb-text-muted);
+	cursor: pointer;
+	border-radius: var(--qb-r-sm);
+	transition: background var(--qb-dur-fast) var(--qb-ease), color var(--qb-dur-fast) var(--qb-ease);
 }
 
-/* 聚焦态：整行白底 + 蓝色描边 + 光晕 + 图标变亮 */
+.field-suffix::after {
+	content: '';
+	position: absolute;
+	inset: -8rpx;
+}
+
+.field-suffix:active {
+	background: var(--qb-neutral-soft);
+	color: var(--qb-text-strong);
+}
+
+/* 聚焦态：白底 + 蓝色描边 + 光晕 + 图标变亮 */
 .field.focused {
-	background: #ffffff;
-	border-color: #3B7CFF;
-	box-shadow: 0 0 0 5rpx rgba(59, 124, 255, 0.12);
+	background: var(--qb-surface);
+	border-color: var(--qb-primary);
+	box-shadow: 0 0 0 5rpx var(--qb-primary-glow);
 }
 
 .field.focused .field-icon {
 	opacity: 1;
+	color: var(--qb-primary-strong);
+}
+
+/* 字段辅助说明：紧跟新密码输入框，不随聚焦消失 */
+.helper-text {
+	font-size: var(--qb-fs-xs);
+	color: var(--qb-text-muted);
+	margin: -6rpx 0 var(--qb-sp-4);
 }
 
 /* PC 悬停态 */
 @media (min-width: 900px) {
 	.field:hover {
-		border-color: #9FBDFF;
+		border-color: var(--qb-primary-border);
 		cursor: text;
 	}
 
 	.field-suffix:hover {
+		background: var(--qb-neutral-soft);
 		cursor: pointer;
 	}
 }
 
 .save-btn {
-	margin-top: 10rpx;
+	margin-top: var(--qb-sp-2);
 	min-width: 240rpx;
+	min-height: var(--qb-touch);
 }
 
 /* 退出登录：通栏危险按钮 */
 .logout {
-	margin-top: 12rpx;
-	height: 84rpx;
+	margin-top: var(--qb-sp-3);
+	min-height: 84rpx;
 	line-height: 84rpx;
 }
 
@@ -277,7 +353,7 @@ function logout() {
 	}
 
 	.user-card {
-		padding: 32rpx 26rpx;
+		padding: var(--qb-sp-7) 26rpx;
 	}
 }
 </style>

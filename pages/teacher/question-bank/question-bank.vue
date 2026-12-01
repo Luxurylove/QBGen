@@ -210,7 +210,7 @@ function formatAnswer(q) {
 
 .pager-info {
 	font-size: 24rpx;
-	color: #909399;
+	color: var(--qb-text-muted);
 }
 
 /* 窄屏：筛选栏保持 wrap 可换行；表格由 tbl-scroll 横向滚动 */

@@ -5,7 +5,9 @@
 		</view>
 
 		<view v-if="list.length === 0" class="card empty-card">
-			<view class="empty-icon">📭</view>
+			<view class="empty-icon">
+				<ui-icon name="inbox" :size="80" />
+			</view>
 			<view class="empty-text">还没有考试记录，先去参加考试吧</view>
 		</view>
 
@@ -23,7 +25,11 @@
 						class="vrow score-cols"
 						v-for="r in list"
 						:key="r._id"
+						role="button"
+						tabindex="0"
+						:aria-label="`查看${r.exam_title}成绩详情`"
 						@click="goDetail(r)"
+						@keydown.enter="goDetail(r)"
 					>
 						<view class="vtd">
 							<view>
@@ -44,11 +50,12 @@
 							>
 								<text class="score-num">{{ r.total_score }}</text>
 								<text class="score-total">/{{ r.paper_total }}</text>
+								<text class="score-flag">{{ r.total_score >= r.pass_score ? '及格' : '未及格' }}</text>
 							</view>
 							<text v-else class="tag tag-orange">待阅卷</text>
 						</view>
 						<view class="vtd col-ops">
-							<text class="op-link op-view" @click.stop="goDetail(r)">查看</text>
+							<text class="op-link op-view" role="button" tabindex="0" @click.stop="goDetail(r)" @keydown.enter.stop="goDetail(r)">查看</text>
 						</view>
 					</view>
 				</view>
@@ -95,30 +102,38 @@ function goDetail(r) {
 	}
 }
 
-/* 分数单元格：大号数字，及格绿 / 不及格红 */
+/* 分数单元格：大号数字，及格绿 / 不及格红，并附文字标记（不单靠颜色） */
 .score-cell {
 	display: flex;
 	align-items: baseline;
+	gap: 4rpx;
 }
 
 .score-num {
 	font-size: 44rpx;
 	font-weight: 700;
 	line-height: 1;
+	font-variant-numeric: tabular-nums;
 }
 
 .sc-pass .score-num {
-	color: #19A15F;
+	color: var(--qb-success);
 }
 
 .sc-fail .score-num {
-	color: #F56C6C;
+	color: var(--qb-danger);
 }
 
 .score-total {
-	font-size: 22rpx;
-	color: #909399;
-	margin-left: 4rpx;
+	font-size: var(--qb-fs-xs);
+	color: var(--qb-text-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.score-flag {
+	font-size: var(--qb-fs-xs);
+	color: var(--qb-text-secondary);
+	margin-left: var(--qb-sp-1);
 }
 
 /* 空状态 */
@@ -127,14 +142,9 @@ function goDetail(r) {
 	padding: 80rpx 0;
 }
 
-.empty-icon {
-	font-size: 80rpx;
-	line-height: 1;
-}
-
 .empty-text {
-	color: #909399;
-	font-size: 26rpx;
-	margin-top: 20rpx;
+	color: var(--qb-text-muted);
+	font-size: var(--qb-fs-base);
+	margin-top: var(--qb-sp-5);
 }
 </style>

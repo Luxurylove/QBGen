@@ -6,7 +6,9 @@
 		</view>
 
 		<view v-if="list.length === 0" class="card empty-card">
-			<view class="empty-icon">👥</view>
+			<view class="empty-icon">
+				<ui-icon name="users" :size="80" />
+			</view>
 			<view class="empty-text">暂无用户，点击右上角「新增用户」创建</view>
 		</view>
 
@@ -32,8 +34,8 @@
 						</view>
 						<view class="vtd">{{ fmtTime(u.created_at) }}</view>
 						<view class="vtd col-ops">
-							<text class="op-link op-edit" @click="openForm(u)">编辑</text>
-							<text class="op-link op-del" @click="removeUser(u)">删除</text>
+							<text class="op-link op-edit" role="button" tabindex="0" @click="openForm(u)" @keydown.enter="openForm(u)">编辑</text>
+							<text class="op-link op-del" role="button" tabindex="0" @click="removeUser(u)" @keydown.enter="removeUser(u)">删除</text>
 						</view>
 					</view>
 				</view>
@@ -41,70 +43,99 @@
 		</view>
 
 		<!-- 新增/编辑弹层 -->
-			<view v-if="showForm" class="mask" @click="showForm = false">
-				<view class="panel" @click.stop>
-					<view class="panel-title">{{ form._id ? '编辑用户' : '新增用户' }}</view>
+		<view v-if="showForm" class="mask" @click="showForm = false">
+			<view
+				class="panel"
+				role="dialog"
+				aria-modal="true"
+				:aria-label="form._id ? '编辑用户' : '新增用户'"
+				@click.stop
+			>
+				<view class="panel-title">{{ form._id ? '编辑用户' : '新增用户' }}</view>
 
-					<!-- 用户名 -->
-					<view class="field" :class="{ focused: focusUsername, disabled: !!form._id }">
-						<text class="field-icon">👤</text>
-						<input
-							class="field-input"
-							v-model="form.username"
-							:disabled="!!form._id"
-							placeholder="登录账号"
-							@focus="focusUsername = true"
-							@blur="focusUsername = false"
-						/>
+				<!-- 用户名 -->
+				<view class="field" :class="{ focused: focusUsername, disabled: !!form._id }">
+					<view class="field-icon">
+						<ui-icon name="user" :size="32" />
 					</view>
+					<input
+						class="field-input"
+						v-model="form.username"
+						:disabled="!!form._id"
+						aria-label="登录账号"
+						autocomplete="username"
+						placeholder="登录账号"
+						@focus="focusUsername = true"
+						@blur="focusUsername = false"
+					/>
+				</view>
 
-					<!-- 姓名 -->
-					<view class="field" :class="{ focused: focusName }">
-						<text class="field-icon">📛</text>
-						<input
-							class="field-input"
-							v-model="form.name"
-							placeholder="真实姓名"
-							@focus="focusName = true"
-							@blur="focusName = false"
-						/>
+				<!-- 姓名 -->
+				<view class="field" :class="{ focused: focusName }">
+					<view class="field-icon">
+						<ui-icon name="tag" :size="32" />
 					</view>
+					<input
+						class="field-input"
+						v-model="form.name"
+						aria-label="真实姓名"
+						placeholder="真实姓名"
+						@focus="focusName = true"
+						@blur="focusName = false"
+					/>
+				</view>
 
-					<!-- 密码 -->
-					<view class="field" :class="{ focused: focusPwd }">
-						<text class="field-icon">🔒</text>
-						<input
-							class="field-input"
-							v-model="form.password"
-							:password="!showPwd"
-							:placeholder="form._id ? '留空不修改' : '登录密码'"
-							@focus="focusPwd = true"
-							@blur="focusPwd = false"
-						/>
-						<text v-if="form.password" class="field-suffix" @click="showPwd = !showPwd">
-							{{ showPwd ? '🙈' : '👁️' }}
-						</text>
+				<!-- 密码 -->
+				<view class="field" :class="{ focused: focusPwd }">
+					<view class="field-icon">
+						<ui-icon name="lock" :size="32" />
 					</view>
-
-					<!-- 角色 -->
-					<view class="field" :class="{ focused: focusRole }">
-						<text class="field-icon">🎭</text>
-						<picker
-							class="field-input picker-field"
-							:range="roleOptions"
-							@change="onRoleChange"
-						>
-							<view class="picker-inner">{{ roleText[form.role] }}</view>
-						</picker>
-						<text class="field-suffix arrow">▾</text>
-					</view>
-
-					<view class="panel-btns">
-						<button class="btn-plain" @click="showForm = false">取消</button>
-						<button class="btn-primary" @click="save">保存</button>
+					<input
+						class="field-input"
+						v-model="form.password"
+						:password="!showPwd"
+						aria-label="登录密码"
+						autocomplete="new-password"
+						:placeholder="form._id ? '留空不修改' : '登录密码'"
+						@focus="focusPwd = true"
+						@blur="focusPwd = false"
+					/>
+					<view
+						v-if="form.password"
+						class="field-suffix"
+						role="button"
+						tabindex="0"
+						:aria-label="showPwd ? '隐藏密码' : '显示密码'"
+						@click="showPwd = !showPwd"
+						@keydown.enter="showPwd = !showPwd"
+					>
+						<ui-icon :name="showPwd ? 'eye-off' : 'eye'" :size="32" />
 					</view>
 				</view>
+
+				<!-- 角色 -->
+				<view class="field" :class="{ focused: focusRole }">
+					<view class="field-icon">
+						<ui-icon name="shield" :size="32" />
+					</view>
+					<picker
+						class="field-input picker-field"
+						:range="roleOptions"
+						@change="onRoleChange"
+					>
+						<view class="picker-inner">{{ roleText[form.role] }}</view>
+					</picker>
+					<view class="field-suffix arrow" aria-hidden="true">
+						<ui-icon name="chevron" :size="28" />
+					</view>
+				</view>
+
+				<view class="panel-btns">
+					<button class="btn-plain" @click="showForm = false">取消</button>
+					<button class="btn-primary" @click="save">保存</button>
+				</view>
 			</view>
+		</view>
 	</pc-layout>
 </template>
 
@@ -197,42 +228,37 @@ function fmtTime(t) {
 	padding: 80rpx 0;
 }
 
-.empty-icon {
-	font-size: 80rpx;
-	line-height: 1;
-}
-
 .empty-text {
-	color: #909399;
-	font-size: 26rpx;
-	margin-top: 20rpx;
+	color: var(--qb-text-muted);
+	font-size: var(--qb-fs-base);
+	margin-top: var(--qb-sp-4);
 }
 
 /* 禁用态输入框 */
 .form-input[disabled] {
-	background: #F4F6FA;
-	color: #909399;
+	background: var(--qb-bg);
+	color: var(--qb-text-muted);
 }
 
 /* ===== 新增/编辑弹层 ===== */
 .mask {
 	position: fixed;
 	inset: 0;
-	background: rgba(0, 0, 0, 0.45);
+	background: rgba(0, 0, 0, 0.5);
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	z-index: 300;
-	padding: 32rpx;
+	z-index: var(--qb-z-modal);
+	padding: var(--qb-sp-7);
 	box-sizing: border-box;
 }
 
 .panel {
 	width: 600rpx;
 	max-width: 92vw;
-	background: #fff;
+	background: var(--qb-surface);
 	border-radius: 20rpx;
-	padding: 32rpx;
+	padding: var(--qb-sp-7);
 	box-shadow: 0 24rpx 80rpx rgba(15, 30, 60, 0.22);
 	box-sizing: border-box;
 }
@@ -240,8 +266,8 @@ function fmtTime(t) {
 .panel-title {
 	font-size: 32rpx;
 	font-weight: 600;
-	color: #1F2937;
-	margin-bottom: 24rpx;
+	color: var(--qb-text-strong);
+	margin-bottom: var(--qb-sp-5);
 }
 
 /* ===== 现代风格输入框：前缀图标 + 聚焦联动 ===== */
@@ -249,40 +275,64 @@ function fmtTime(t) {
 	display: flex;
 	align-items: center;
 	background: #F7F9FC;
-	border: 2rpx solid #E5E9F0;
+	border: 2rpx solid var(--qb-border-light);
 	border-radius: 14rpx;
 	padding: 0 22rpx;
-	height: 88rpx;
+	height: var(--qb-touch);
 	margin-bottom: 22rpx;
-	transition: all 0.18s ease;
+	transition: background 180ms var(--qb-ease),
+		border-color 180ms var(--qb-ease),
+		box-shadow 180ms var(--qb-ease);
 }
 
 .field-icon {
-	font-size: 32rpx;
-	margin-right: 16rpx;
+	display: flex;
+	align-items: center;
+	margin-right: var(--qb-sp-3);
 	flex-shrink: 0;
-	opacity: 0.7;
-	transition: opacity 0.18s ease;
+	color: var(--qb-text-muted);
+	opacity: 0.75;
+	transition: opacity 180ms var(--qb-ease);
 }
 
 .field-input {
 	flex: 1;
-	height: 88rpx;
-	font-size: 28rpx;
-	color: #1F2937;
+	height: var(--qb-touch);
+	font-size: var(--qb-fs-md);
+	color: var(--qb-text-strong);
 	background: transparent;
 	min-width: 0;
 }
 
+/* 行内后缀按钮：视觉 72rpx，::after 把触达区扩到 88rpx(44px) */
 .field-suffix {
-	font-size: 30rpx;
-	padding: 10rpx;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 72rpx;
+	height: 72rpx;
 	flex-shrink: 0;
+	color: var(--qb-text-muted);
+	cursor: pointer;
+	border-radius: var(--qb-r-sm);
+	transition: background var(--qb-dur-fast) var(--qb-ease), color var(--qb-dur-fast) var(--qb-ease);
+}
+
+.field-suffix::after {
+	content: '';
+	position: absolute;
+	inset: -8rpx;
+}
+
+.field-suffix:active {
+	background: var(--qb-neutral-soft);
+	color: var(--qb-text-strong);
 }
 
 .field-suffix.arrow {
-	opacity: 0.55;
-	font-size: 24rpx;
+	opacity: 0.7;
+	cursor: default;
 }
 
 /* picker 内部 */
@@ -297,49 +347,48 @@ function fmtTime(t) {
 
 /* 聚焦态 */
 .field.focused {
-	background: #ffffff;
-	border-color: #3B7CFF;
-	box-shadow: 0 0 0 5rpx rgba(59, 124, 255, 0.12);
+	background: var(--qb-surface);
+	border-color: var(--qb-primary);
+	box-shadow: 0 0 0 5rpx var(--qb-primary-glow);
 }
 
 .field.focused .field-icon {
 	opacity: 1;
+	color: var(--qb-primary-strong);
 }
 
-/* 禁用态（编辑用户名） */
+/* 禁用态（编辑用户名）：与只读区分，降低不透明度并禁用指针 */
 .field.disabled {
-	background: #F4F6FA;
-	opacity: 0.85;
+	background: var(--qb-bg);
+	opacity: 0.75;
+	cursor: not-allowed;
 }
 
 .field.disabled .field-input {
-	color: #909399;
+	color: var(--qb-text-muted);
 }
 
 /* PC 悬停 */
 @media (min-width: 900px) {
 	.field:hover {
-		border-color: #9FBDFF;
+		border-color: var(--qb-primary-border);
 		cursor: text;
 	}
 
 	.field.disabled:hover {
-		border-color: #E5E9F0;
+		border-color: var(--qb-border-light);
 		cursor: not-allowed;
-	}
-
-	.field-suffix:hover {
-		cursor: pointer;
 	}
 }
 
 .panel-btns {
 	display: flex;
-	gap: 20rpx;
-	margin-top: 28rpx;
+	gap: var(--qb-sp-4);
+	margin-top: var(--qb-sp-6);
 }
 
 .panel-btns button {
 	flex: 1;
+	min-height: var(--qb-touch);
 }
 </style>

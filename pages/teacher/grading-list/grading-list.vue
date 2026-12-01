@@ -164,24 +164,24 @@ function fmtTime(t) {
 }
 
 .seg-item {
-	background: #F0F2F5;
+	background: var(--qb-neutral-soft);
 	border-radius: 8rpx;
 	padding: 10rpx 26rpx;
 	font-size: 25rpx;
-	color: #606266;
+	color: var(--qb-text-secondary);
 	cursor: pointer;
 }
 
 .seg-item.active {
-	background: #3B7CFF;
-	color: #fff;
+	background: var(--qb-primary);
+	color: var(--qb-text-inverse);
 }
 
 /* 已出分：总分大号 */
 .score-big {
 	font-size: 36rpx;
 	font-weight: 700;
-	color: #3B7CFF;
+	color: var(--qb-primary-strong);
 	line-height: 1.2;
 	font-variant-numeric: tabular-nums;
 }
@@ -189,12 +189,12 @@ function fmtTime(t) {
 .score-unit {
 	font-size: 22rpx;
 	font-weight: 400;
-	color: #909399;
+	color: var(--qb-text-muted);
 }
 
 .time-text {
 	font-size: 24rpx;
-	color: #606266;
+	color: var(--qb-text-secondary);
 	white-space: nowrap;
 }
 

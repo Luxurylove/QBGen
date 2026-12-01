@@ -150,7 +150,7 @@ function formatAnswer(q) {
 }
 
 .panel {
-	background: #fff;
+	background: var(--qb-surface);
 	border-radius: 20rpx;
 	width: 92%;
 	max-width: 720px;
@@ -165,7 +165,7 @@ function formatAnswer(q) {
 .panel-title {
 	font-size: 30rpx;
 	font-weight: 600;
-	color: #1F2937;
+	color: var(--qb-text-strong);
 }
 
 .detail-head {
@@ -181,7 +181,7 @@ function formatAnswer(q) {
 }
 
 .q-item {
-	border-top: 1rpx solid #EBEEF5;
+	border-top: 1rpx solid var(--qb-border-light);
 	padding: 18rpx 0;
 }
 
@@ -193,7 +193,7 @@ function formatAnswer(q) {
 .q-stem {
 	margin: 12rpx 0;
 	line-height: 1.7;
-	color: #1F2937;
+	color: var(--qb-text-strong);
 }
 
 .q-options {
@@ -204,12 +204,12 @@ function formatAnswer(q) {
 
 .option-line {
 	font-size: 25rpx;
-	color: #606266;
+	color: var(--qb-text-secondary);
 	line-height: 1.6;
 }
 
 .q-answer {
-	color: #19A15F;
+	color: var(--qb-success);
 	font-size: 24rpx;
 	margin: 10rpx 0 4rpx;
 }

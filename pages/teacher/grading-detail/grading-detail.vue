@@ -175,12 +175,12 @@ async function submitGrade() {
 
 .info-label {
 	font-size: 22rpx;
-	color: #909399;
+	color: var(--qb-text-muted);
 }
 
 .info-value {
 	font-size: 27rpx;
-	color: #1F2937;
+	color: var(--qb-text-strong);
 	font-weight: 500;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -188,7 +188,7 @@ async function submitGrade() {
 }
 
 .score-text {
-	color: #3B7CFF;
+	color: var(--qb-primary-strong);
 	font-weight: 700;
 	font-size: 30rpx;
 }
@@ -210,7 +210,7 @@ async function submitGrade() {
 .q-stem {
 	font-size: 29rpx;
 	line-height: 1.8;
-	color: #1F2937;
+	color: var(--qb-text-strong);
 	margin-bottom: 16rpx;
 }
 
@@ -223,7 +223,7 @@ async function submitGrade() {
 
 .option-line {
 	font-size: 25rpx;
-	color: #606266;
+	color: var(--qb-text-secondary);
 	line-height: 1.6;
 }
 
@@ -253,16 +253,16 @@ async function submitGrade() {
 }
 
 .ua-block {
-	background: #F4F6FA;
+	background: var(--qb-bg);
 }
 
 .ua-block .ab-label {
-	background: #E2E6ED;
-	color: #606266;
+	background: var(--qb-border);
+	color: var(--qb-text-secondary);
 }
 
 .ua-block .ab-text {
-	color: #303133;
+	color: var(--qb-text);
 }
 
 .ra-block {
@@ -271,7 +271,7 @@ async function submitGrade() {
 
 .ra-block .ab-label {
 	background: #D5F0E0;
-	color: #19A15F;
+	color: var(--qb-success);
 }
 
 .ra-block .ab-text {
@@ -283,12 +283,12 @@ async function submitGrade() {
 }
 
 .an-block .ab-label {
-	background: #E8EBF0;
-	color: #909399;
+	background: var(--qb-border-light);
+	color: var(--qb-text-muted);
 }
 
 .an-block .ab-text {
-	color: #606266;
+	color: var(--qb-text-secondary);
 }
 
 /* 简答题打分行：暖色底 */
@@ -317,7 +317,7 @@ async function submitGrade() {
 
 .score-input {
 	width: 140rpx;
-	background: #fff;
+	background: var(--qb-surface);
 	border: 1rpx solid #EBC892;
 	border-radius: 8rpx;
 	padding: 10rpx 16rpx;

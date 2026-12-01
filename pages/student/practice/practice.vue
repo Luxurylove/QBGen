@@ -2,9 +2,23 @@
 	<pc-layout :active="activeKey" title="在线练习">
 		<view class="practice-wrap">
 			<!-- 模式切换：胶囊分段 -->
-			<view class="tabs">
-				<text :class="['tab', mode === 'practice' && 'active']" @click="switchMode('practice')">随机练习</text>
-				<text :class="['tab', mode === 'wrong' && 'active']" @click="switchMode('wrong')">错题本</text>
+			<view class="tabs" role="tablist" aria-label="练习模式">
+				<text
+					:class="['tab', mode === 'practice' && 'active']"
+					role="tab"
+					tabindex="0"
+					:aria-selected="mode === 'practice' ? 'true' : 'false'"
+					@click="switchMode('practice')"
+					@keydown.enter="switchMode('practice')"
+				>随机练习</text>
+				<text
+					:class="['tab', mode === 'wrong' && 'active']"
+					role="tab"
+					tabindex="0"
+					:aria-selected="mode === 'wrong' ? 'true' : 'false'"
+					@click="switchMode('wrong')"
+					@keydown.enter="switchMode('wrong')"
+				>错题本</text>
 			</view>
 
 			<!-- 随机练习：条件选择 -->
@@ -31,7 +45,7 @@
 					</view>
 					<view class="form-item">
 						<text class="form-label">题目数量</text>
-						<input class="form-input" type="number" v-model="cond.count" placeholder="默认5题，最多20题" />
+						<input class="form-input" type="number" v-model="cond.count" aria-label="题目数量" placeholder="默认5题，最多20题" />
 					</view>
 				</view>
 				<button class="btn-primary start-btn" @click="start">开始练习</button>
@@ -40,11 +54,22 @@
 			<!-- 错题本列表 -->
 			<template v-if="mode === 'wrong' && !started">
 				<view v-if="!wrongList.length" class="card empty-card">
-					<view class="empty-icon">📒</view>
+					<view class="empty-icon">
+						<ui-icon name="book-open" :size="80" />
+					</view>
 					<view class="empty-text">暂无错题，去随机练习吧</view>
 				</view>
 				<view v-else class="wrong-grid">
-					<view v-for="w in wrongList" :key="w._id" class="card wrong-card" @click="startWrong(w)">
+					<view
+						v-for="w in wrongList"
+						:key="w._id"
+						class="card wrong-card"
+						role="button"
+						tabindex="0"
+						:aria-label="`练习错题：${w.question.stem}`"
+						@click="startWrong(w)"
+						@keydown.enter="startWrong(w)"
+					>
 						<view class="wrong-head">
 							<view class="wrong-tags">
 								<text class="tag tag-blue">{{ typeText[w.question.type] }}</text>
@@ -65,7 +90,7 @@
 						<text class="muted">第 {{ index + 1 }} / {{ questions.length }} 题</text>
 						<text class="prog-text">已答对 {{ rightCount }} 题</text>
 					</view>
-					<view class="prog-track">
+					<view class="prog-track" role="progressbar" :aria-valuenow="index + 1" :aria-valuemin="1" :aria-valuemax="questions.length">
 						<view class="prog-fill" :style="{ width: ((index + 1) / questions.length) * 100 + '%' }"></view>
 					</view>
 				</view>
@@ -86,7 +111,11 @@
 							:key="o.key"
 							class="option"
 							:class="{ active: answer === o.key }"
+							role="button"
+							tabindex="0"
+							:aria-pressed="answer === o.key ? 'true' : 'false'"
 							@click="!judged && (answer = o.key)"
+							@keydown.enter="!judged && (answer = o.key)"
 						>
 							<text class="opt-key">{{ o.key }}</text>
 							<text class="opt-text">{{ o.text || o.key }}</text>
@@ -99,7 +128,11 @@
 							:key="o.key"
 							class="option"
 							:class="{ active: answer.includes(o.key) }"
+							role="button"
+							tabindex="0"
+							:aria-pressed="answer.includes(o.key) ? 'true' : 'false'"
 							@click="toggleMulti(o.key)"
+							@keydown.enter="toggleMulti(o.key)"
 						>
 							<text class="opt-key">{{ o.key }}</text>
 							<text class="opt-text">{{ o.text }}</text>
@@ -107,13 +140,15 @@
 					</view>
 					<!-- 填空 -->
 					<view v-else-if="current.type === 'fill'" class="form-item">
-						<input class="form-input" v-model="answer" :disabled="judged" placeholder="请输入答案" />
+						<input class="form-input" v-model="answer" :disabled="judged" aria-label="填空答案" placeholder="请输入答案" />
 					</view>
 
-					<!-- 判分结果：正误色块 + 圆形图标 -->
-					<view v-if="judged" :class="['result', result.is_correct ? 'result-right' : 'result-wrong']">
+					<!-- 判分结果：图标 + 文字双重表达，不单靠颜色 -->
+					<view v-if="judged" :class="['result', result.is_correct ? 'result-right' : 'result-wrong']" role="status">
 						<view class="result-head">
-							<text class="result-icon">{{ result.is_correct ? '✓' : '✕' }}</text>
+							<view class="result-icon">
+								<ui-icon :name="result.is_correct ? 'check' : 'x'" :size="28" color="#fff" />
+							</view>
 							<text class="result-title">{{ result.is_correct ? '回答正确' : '回答错误' }}</text>
 						</view>
 						<view class="ra">参考答案：{{ fmtAnswer(result.answer) }}</view>
@@ -132,7 +167,9 @@
 
 			<!-- 练习结束：居中卡片 -->
 			<view v-if="finished" class="card finish">
-				<view class="finish-icon">🎉</view>
+				<view class="finish-icon">
+					<ui-icon name="award" :size="96" color="var(--qb-warning)" />
+				</view>
 				<view class="finish-num">{{ rightCount }} / {{ questions.length }}</view>
 				<view class="muted">本轮答对题数</view>
 				<button class="btn-primary finish-btn" @click="reset">再来一组</button>
@@ -279,39 +316,42 @@ function fmtAnswer(a) {
 	margin: 0 auto;
 }
 
-/* ===== 胶囊分段：白底圆角容器 + 渐变选中 ===== */
+/* ===== 胶囊分段：白底圆角容器 + 深色渐变选中（白字 ≥4.9:1） ===== */
 .tabs {
 	display: flex;
-	gap: 8rpx;
-	padding: 8rpx;
-	background: #fff;
-	border-radius: 999rpx;
-	box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
-	margin-bottom: 20rpx;
+	gap: var(--qb-sp-1);
+	padding: var(--qb-sp-1);
+	background: var(--qb-surface);
+	border-radius: var(--qb-r-pill);
+	box-shadow: var(--qb-sh-1);
+	margin-bottom: var(--qb-sp-5);
 }
 
 .tab {
 	flex: 1;
 	text-align: center;
-	font-size: 28rpx;
-	color: #606266;
-	padding: 16rpx 0;
-	border-radius: 999rpx;
-	transition: all 0.2s ease;
+	font-size: var(--qb-fs-md);
+	color: var(--qb-text-secondary);
+	padding: var(--qb-sp-3) 0;
+	border-radius: var(--qb-r-pill);
+	cursor: pointer;
+	transition: background var(--qb-dur-base) var(--qb-ease),
+		color var(--qb-dur-base) var(--qb-ease),
+		box-shadow var(--qb-dur-base) var(--qb-ease);
 }
 
 .tab.active {
-	background: linear-gradient(135deg, #3B7CFF, #5A8DFF);
-	color: #fff;
+	background: var(--qb-primary-grad);
+	color: var(--qb-text-inverse);
 	font-weight: 600;
-	box-shadow: 0 4rpx 12rpx rgba(59, 124, 255, 0.28);
+	box-shadow: 0 4rpx 12rpx rgba(42, 92, 200, 0.28);
 }
 
 /* ===== 练习条件：宽屏两列 grid ===== */
 .cond-grid {
 	display: grid;
 	grid-template-columns: 1fr;
-	column-gap: 32rpx;
+	column-gap: var(--qb-sp-7);
 }
 
 @media (min-width: 900px) {
@@ -321,22 +361,27 @@ function fmtAnswer(a) {
 }
 
 .start-btn {
-	margin-top: 8rpx;
+	margin-top: var(--qb-sp-1);
 	min-width: 240rpx;
+	min-height: var(--qb-touch);
 }
 
 .picker-box {
-	background: #F4F6FA;
+	background: var(--qb-bg);
+	border: 2rpx solid var(--qb-border);
 	border-radius: 10rpx;
-	padding: 16rpx 20rpx;
-	font-size: 28rpx;
+	padding: var(--qb-sp-3) var(--qb-sp-4);
+	font-size: var(--qb-fs-md);
+	color: var(--qb-text);
+	min-height: var(--qb-touch);
+	box-sizing: border-box;
 }
 
 /* ===== 错题本 ===== */
 .wrong-grid {
 	display: grid;
 	grid-template-columns: 1fr;
-	gap: 20rpx;
+	gap: var(--qb-sp-5);
 }
 
 .wrong-grid > .card {
@@ -351,6 +396,18 @@ function fmtAnswer(a) {
 
 .wrong-card {
 	cursor: pointer;
+	transition: border-color 180ms var(--qb-ease), box-shadow 180ms var(--qb-ease), transform var(--qb-dur-fast) var(--qb-ease);
+}
+
+.wrong-card:active {
+	transform: scale(0.99);
+}
+
+@media (min-width: 900px) {
+	.wrong-card:hover {
+		border-color: var(--qb-primary-border);
+		box-shadow: var(--qb-sh-2);
+	}
 }
 
 .wrong-head {
@@ -364,15 +421,15 @@ function fmtAnswer(a) {
 }
 
 .stem {
-	margin: 16rpx 0 0;
+	margin: var(--qb-sp-3) 0 0;
 	line-height: 1.7;
-	color: #1F2937;
-	font-size: 28rpx;
+	color: var(--qb-text-strong);
+	font-size: var(--qb-fs-md);
 }
 
 /* ===== 顶部进度卡 ===== */
 .progress-card {
-	padding: 24rpx 28rpx;
+	padding: var(--qb-sp-5) var(--qb-sp-6);
 }
 
 .prog-row {
@@ -382,24 +439,25 @@ function fmtAnswer(a) {
 }
 
 .prog-text {
-	font-size: 24rpx;
+	font-size: var(--qb-fs-sm);
 	font-weight: 600;
-	color: #3B7CFF;
+	color: var(--qb-primary-strong);
+	font-variant-numeric: tabular-nums;
 }
 
 .prog-track {
 	height: 12rpx;
-	background: #EEF2F7;
-	border-radius: 999rpx;
+	background: var(--qb-bg);
+	border-radius: var(--qb-r-pill);
 	overflow: hidden;
-	margin-top: 16rpx;
+	margin-top: var(--qb-sp-3);
 }
 
 .prog-fill {
 	height: 100%;
-	border-radius: 999rpx;
-	background: linear-gradient(90deg, #3B7CFF, #6B9DFF);
-	transition: width 0.25s ease;
+	border-radius: var(--qb-r-pill);
+	background: linear-gradient(90deg, #2F6AE0, #6B9DFF);
+	transition: width var(--qb-dur-base) var(--qb-ease);
 }
 
 /* ===== 题目卡 ===== */
@@ -417,13 +475,15 @@ function fmtAnswer(a) {
 .option {
 	display: flex;
 	align-items: flex-start;
-	gap: 16rpx;
-	border: 1rpx solid #DCDFE6;
-	border-radius: 12rpx;
-	padding: 22rpx 24rpx;
-	margin-bottom: 16rpx;
-	background: #fff;
-	transition: all 0.15s ease;
+	gap: var(--qb-sp-3);
+	border: 2rpx solid var(--qb-border);
+	border-radius: var(--qb-r-md);
+	padding: 22rpx var(--qb-sp-5);
+	margin-bottom: var(--qb-sp-3);
+	background: var(--qb-surface);
+	cursor: pointer;
+	transition: background var(--qb-dur-fast) var(--qb-ease),
+		border-color var(--qb-dur-fast) var(--qb-ease);
 }
 
 .opt-key {
@@ -432,98 +492,96 @@ function fmtAnswer(a) {
 	line-height: 44rpx;
 	text-align: center;
 	border-radius: 50%;
-	background: #F0F2F5;
-	font-size: 24rpx;
-	color: #606266;
+	background: var(--qb-neutral-soft);
+	font-size: var(--qb-fs-sm);
+	color: var(--qb-text-secondary);
 	flex-shrink: 0;
 }
 
 .opt-text {
 	flex: 1;
-	font-size: 28rpx;
+	font-size: var(--qb-fs-md);
 	line-height: 44rpx;
-	color: #303133;
+	color: var(--qb-text);
 }
 
 .option.active {
-	border-color: #3B7CFF;
-	background: #F0F5FF;
+	border-color: var(--qb-primary);
+	background: var(--qb-primary-soft);
 }
 
 .option.active .opt-key {
-	background: #3B7CFF;
-	color: #fff;
+	background: var(--qb-primary-strong);
+	color: var(--qb-text-inverse);
 }
 
 .option.active .opt-text {
-	color: #3B7CFF;
+	color: var(--qb-primary-strong);
 	font-weight: 500;
 }
 
 @media (min-width: 900px) {
 	.option:hover {
-		border-color: #9FBDFF;
+		border-color: var(--qb-primary-border);
 		cursor: pointer;
 	}
 }
 
 /* ===== 判分结果 ===== */
 .result {
-	border-radius: 12rpx;
-	padding: 24rpx;
-	margin: 20rpx 0;
-	font-size: 28rpx;
+	border-radius: var(--qb-r-md);
+	padding: var(--qb-sp-5);
+	margin: var(--qb-sp-5) 0;
+	font-size: var(--qb-fs-md);
 }
 
 .result-right {
-	background: #EDF9F1;
-	color: #19A15F;
+	background: var(--qb-success-soft);
+	color: var(--qb-success);
 }
 
 .result-wrong {
-	background: #FEF0F0;
-	color: #F56C6C;
+	background: var(--qb-danger-soft);
+	color: var(--qb-danger);
 }
 
 .result-head {
 	display: flex;
 	align-items: center;
-	gap: 12rpx;
-	margin-bottom: 12rpx;
+	gap: var(--qb-sp-2);
+	margin-bottom: var(--qb-sp-2);
 }
 
 .result-icon {
 	width: 44rpx;
 	height: 44rpx;
-	line-height: 44rpx;
-	text-align: center;
 	border-radius: 50%;
-	font-size: 28rpx;
-	color: #fff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 	flex-shrink: 0;
 }
 
 .result-right .result-icon {
-	background: #19A15F;
+	background: var(--qb-success);
 }
 
 .result-wrong .result-icon {
-	background: #F56C6C;
+	background: var(--qb-danger);
 }
 
 .result-title {
-	font-size: 30rpx;
+	font-size: var(--qb-fs-lg);
 	font-weight: 600;
 }
 
 .result-line {
 	margin-top: 6rpx;
 	line-height: 1.6;
-	opacity: 0.85;
 }
 
 .ra {
-	margin: 8rpx 0;
+	margin: var(--qb-sp-1) 0;
 	line-height: 1.6;
 }
 
@@ -531,36 +589,40 @@ function fmtAnswer(a) {
 .action-row {
 	display: flex;
 	justify-content: center;
-	margin-top: 28rpx;
+	margin-top: var(--qb-sp-6);
 }
 
 .action-btn {
 	min-width: 280rpx;
+	min-height: var(--qb-touch);
 }
 
 /* ===== 练习结束卡 ===== */
 .finish {
 	text-align: center;
-	padding: 80rpx 24rpx;
+	padding: 80rpx var(--qb-sp-5);
 }
 
 .finish-icon {
-	font-size: 88rpx;
-	line-height: 1;
-	margin-bottom: 24rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: var(--qb-sp-5);
 }
 
 .finish-num {
 	font-size: 80rpx;
 	font-weight: 700;
-	color: #3B7CFF;
+	color: var(--qb-primary-strong);
 	line-height: 1.1;
-	margin-bottom: 10rpx;
+	margin-bottom: var(--qb-sp-2);
+	font-variant-numeric: tabular-nums;
 }
 
 .finish-btn {
-	margin-top: 40rpx;
+	margin-top: var(--qb-sp-8);
 	min-width: 280rpx;
+	min-height: var(--qb-touch);
 }
 
 /* ===== 空状态 ===== */
@@ -569,15 +631,10 @@ function fmtAnswer(a) {
 	padding: 80rpx 0;
 }
 
-.empty-icon {
-	font-size: 80rpx;
-	line-height: 1;
-}
-
 .empty-text {
-	color: #909399;
-	font-size: 26rpx;
-	margin-top: 20rpx;
+	color: var(--qb-text-muted);
+	font-size: var(--qb-fs-base);
+	margin-top: var(--qb-sp-5);
 }
 
 /* ===== 窄屏 ===== */

@@ -19,35 +19,70 @@
 
 				<!-- 账号 -->
 				<view class="input-group" :class="{ focused: focusUser }">
-					<text class="input-icon">👤</text>
+					<view class="input-icon">
+						<ui-icon name="user" :size="32" color="var(--qb-text-muted)" />
+					</view>
 					<input
 						class="input"
 						v-model="username"
+						aria-label="账号"
+						autocomplete="username"
 						placeholder="请输入账号"
 						placeholder-class="ph"
 						@focus="focusUser = true"
 						@blur="focusUser = false"
 					/>
-					<text v-if="username" class="clear-btn" @click="username = ''">✕</text>
+					<view
+						v-if="username"
+						class="clear-btn"
+						role="button"
+						tabindex="0"
+						aria-label="清除账号"
+						@click="username = ''"
+						@keydown.enter="username = ''"
+						@keydown.space.prevent="username = ''"
+					>
+						<ui-icon name="x" :size="28" />
+					</view>
 				</view>
 
 				<!-- 密码 -->
 				<view class="input-group" :class="{ focused: focusPwd }">
-					<text class="input-icon">🔒</text>
+					<view class="input-icon">
+						<ui-icon name="lock" :size="32" color="var(--qb-text-muted)" />
+					</view>
 					<input
 						class="input"
 						v-model="password"
 						:password="!showPwd"
+						aria-label="密码"
+						autocomplete="current-password"
 						placeholder="请输入密码"
 						placeholder-class="ph"
 						@focus="focusPwd = true"
 						@blur="focusPwd = false"
 						@confirm="doLogin"
 					/>
-					<text class="eye-btn" @click="showPwd = !showPwd">{{ showPwd ? '🙈' : '👁️' }}</text>
+					<view
+						class="eye-btn"
+						role="button"
+						tabindex="0"
+						:aria-label="showPwd ? '隐藏密码' : '显示密码'"
+						:aria-pressed="showPwd ? 'true' : 'false'"
+						@click="showPwd = !showPwd"
+						@keydown.enter="showPwd = !showPwd"
+						@keydown.space.prevent="showPwd = !showPwd"
+					>
+						<ui-icon :name="showPwd ? 'eye-off' : 'eye'" :size="32" />
+					</view>
 				</view>
 
-				<button class="btn-primary btn-block" :disabled="loading" @click="doLogin">
+				<button
+					class="btn-primary btn-block"
+					:disabled="loading"
+					:aria-busy="loading ? 'true' : 'false'"
+					@click="doLogin"
+				>
 					<text v-if="loading" class="loading-dot"></text>
 					{{ loading ? '登录中...' : '登 录' }}
 				</button>
@@ -57,22 +92,49 @@
 			<view class="demo-tip">
 				<view class="demo-label">演示账号（点击自动填充）</view>
 				<view class="demo-row">
-					<view class="demo-card card-tap" @click="fill('admin', 'admin123')">
+					<view
+						class="demo-card card-tap"
+						role="button"
+						tabindex="0"
+						aria-label="填充管理员账号 admin"
+						@click="fill('admin', 'admin123')"
+						@keydown.enter="fill('admin', 'admin123')"
+					>
 						<view class="demo-role">管理员</view>
 						<view class="demo-account">admin</view>
 					</view>
-					<view class="demo-card card-tap" @click="fill('teacher1', '123456')">
+					<view
+						class="demo-card card-tap"
+						role="button"
+						tabindex="0"
+						aria-label="填充教师账号 teacher1"
+						@click="fill('teacher1', '123456')"
+						@keydown.enter="fill('teacher1', '123456')"
+					>
 						<view class="demo-role">教师</view>
 						<view class="demo-account">teacher1</view>
 					</view>
-					<view class="demo-card card-tap" @click="fill('student1', '123456')">
+					<view
+						class="demo-card card-tap"
+						role="button"
+						tabindex="0"
+						aria-label="填充学生账号 student1"
+						@click="fill('student1', '123456')"
+						@keydown.enter="fill('student1', '123456')"
+					>
 						<view class="demo-role">学生</view>
 						<view class="demo-account">student1</view>
 					</view>
 				</view>
-				<view class="init-link" @click="initData">
-					<text class="init-icon">⚡</text>
-					首次使用？点此一键初始化演示数据
+				<view
+					class="init-link"
+					role="button"
+					tabindex="0"
+					@click="initData"
+					@keydown.enter="initData"
+				>
+					<ui-icon name="zap" :size="26" color="var(--qb-warning)" />
+					<text>首次使用？点此一键初始化演示数据</text>
 				</view>
 			</view>
 		</view>
@@ -143,7 +205,8 @@ function initData() {
 <style scoped>
 .login-page {
 	min-height: 100vh;
-	background: linear-gradient(180deg, #F0F5FF 0%, #F4F6FA 50%, #F4F6FA 100%);
+	min-height: 100dvh;
+	background: linear-gradient(180deg, #F0F5FF 0%, var(--qb-bg) 50%, var(--qb-bg) 100%);
 	position: relative;
 	overflow: hidden;
 }
@@ -172,8 +235,9 @@ function initData() {
 
 .login-wrap {
 	position: relative;
-	padding: 140rpx 44rpx 40rpx;
+	padding: 140rpx 44rpx var(--qb-sp-8);
 	min-height: 100vh;
+	min-height: 100dvh;
 	display: flex;
 	flex-direction: column;
 	box-sizing: border-box;
@@ -193,104 +257,127 @@ function initData() {
 	width: 128rpx;
 	height: 128rpx;
 	border-radius: 32rpx;
-	background: linear-gradient(135deg, #3B7CFF 0%, #6B9DFF 100%);
+	background: var(--qb-primary-grad);
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	margin: 0 auto 28rpx;
-	box-shadow: 0 12rpx 32rpx rgba(59, 124, 255, 0.35);
+	margin: 0 auto var(--qb-sp-6);
+	box-shadow: 0 12rpx 32rpx rgba(42, 92, 200, 0.35);
 }
 
 .logo-letter {
-	color: #fff;
+	color: var(--qb-text-inverse);
 	font-size: 68rpx;
 	font-weight: 800;
 	line-height: 1;
 }
 
 .title {
-	font-size: 44rpx;
+	font-size: var(--qb-fs-2xl);
 	font-weight: 700;
-	color: #1F2937;
+	color: var(--qb-text-strong);
 	letter-spacing: 2rpx;
 }
 
+/* 副标题由 #9CA3AF(2.4:1) 提到 muted 令牌(4.5:1) */
 .subtitle {
-	font-size: 24rpx;
-	color: #9CA3AF;
+	font-size: var(--qb-fs-sm);
+	color: var(--qb-text-muted);
 	margin-top: 14rpx;
 	letter-spacing: 1rpx;
 }
 
 /* ===== 登录卡片 ===== */
 .form-card {
-	background: #fff;
-	border-radius: 24rpx;
-	padding: 40rpx 36rpx 36rpx;
+	background: var(--qb-surface);
+	border-radius: var(--qb-r-lg);
+	padding: var(--qb-sp-8) 36rpx 36rpx;
 	box-shadow: 0 8rpx 40rpx rgba(0, 0, 0, 0.06);
 }
 
 .card-title {
 	font-size: 32rpx;
 	font-weight: 600;
-	color: #1F2937;
-	margin-bottom: 32rpx;
+	color: var(--qb-text-strong);
+	margin-bottom: var(--qb-sp-7);
 }
 
 /* ===== 输入框组 ===== */
 .input-group {
 	display: flex;
 	align-items: center;
-	background: #F8FAFC;
-	border: 2rpx solid #E5E7EB;
+	background: var(--qb-surface-alt);
+	border: 2rpx solid var(--qb-border);
 	border-radius: 14rpx;
-	padding: 0 24rpx;
-	margin-bottom: 24rpx;
-	height: 88rpx;
-	transition: all 0.2s ease;
+	padding: 0 var(--qb-sp-5);
+	margin-bottom: var(--qb-sp-5);
+	height: var(--qb-touch);
+	transition: background var(--qb-dur-fast) var(--qb-ease),
+		border-color var(--qb-dur-fast) var(--qb-ease),
+		box-shadow var(--qb-dur-fast) var(--qb-ease);
 }
 
 .input-group.focused {
-	background: #fff;
-	border-color: #3B7CFF;
-	box-shadow: 0 0 0 4rpx rgba(59, 124, 255, 0.1);
+	background: var(--qb-surface);
+	border-color: var(--qb-primary);
+	box-shadow: 0 0 0 4rpx var(--qb-primary-glow);
 }
 
 .input-icon {
-	font-size: 32rpx;
-	margin-right: 16rpx;
+	display: flex;
+	align-items: center;
+	margin-right: var(--qb-sp-3);
 	flex-shrink: 0;
 }
 
 .input {
 	flex: 1;
-	height: 88rpx;
-	font-size: 30rpx;
-	color: #1F2937;
+	height: var(--qb-touch);
+	font-size: var(--qb-fs-lg);
+	color: var(--qb-text-strong);
+	min-width: 0;
 }
 
+/* 占位文字：#8C96A5(2.7:1) 提到 muted 令牌(4.8:1) */
 .ph {
-	color: #B0B7C3;
+	color: var(--qb-text-muted);
 }
 
+/* 行内小按钮：视觉 72rpx，用 ::after 把触达区扩到 88rpx(44px) */
 .clear-btn,
 .eye-btn {
-	font-size: 28rpx;
-	color: #B0B7C3;
-	padding: 8rpx;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 72rpx;
+	height: 72rpx;
+	color: var(--qb-text-muted);
 	flex-shrink: 0;
+	cursor: pointer;
+	border-radius: var(--qb-r-sm);
+	transition: background var(--qb-dur-fast) var(--qb-ease), color var(--qb-dur-fast) var(--qb-ease);
 }
 
-.eye-btn {
-	font-size: 32rpx;
+.clear-btn::after,
+.eye-btn::after {
+	content: '';
+	position: absolute;
+	inset: -8rpx;
+}
+
+.clear-btn:active,
+.eye-btn:active {
+	background: var(--qb-neutral-soft);
+	color: var(--qb-text-strong);
 }
 
 /* ===== 登录按钮 ===== */
 .btn-block {
 	width: 100%;
-	height: 88rpx;
-	line-height: 88rpx;
-	margin-top: 12rpx;
+	height: var(--qb-touch);
+	line-height: var(--qb-touch);
+	margin-top: var(--qb-sp-2);
 	border-radius: 14rpx;
 	font-size: 32rpx;
 	font-weight: 600;
@@ -310,7 +397,7 @@ function initData() {
 	border-top-color: #fff;
 	border-radius: 50%;
 	animation: spin 0.8s linear infinite;
-	margin-right: 12rpx;
+	margin-right: var(--qb-sp-2);
 	vertical-align: middle;
 }
 
@@ -325,54 +412,67 @@ function initData() {
 }
 
 .demo-label {
-	font-size: 24rpx;
-	color: #9CA3AF;
-	margin-bottom: 20rpx;
+	font-size: var(--qb-fs-sm);
+	color: var(--qb-text-muted);
+	margin-bottom: var(--qb-sp-4);
 }
 
 .demo-row {
 	display: flex;
 	justify-content: center;
-	gap: 16rpx;
-	margin-bottom: 28rpx;
+	gap: var(--qb-sp-3);
+	margin-bottom: var(--qb-sp-6);
 }
 
 .demo-card {
 	flex: 1;
-	background: #fff;
-	border: 2rpx solid #EEF2F7;
+	background: var(--qb-surface);
+	border: 2rpx solid var(--qb-border-light);
 	border-radius: 14rpx;
 	padding: 18rpx 0;
+	min-height: var(--qb-touch);
+	box-sizing: border-box;
 	text-align: center;
-	transition: all 0.15s ease;
+	cursor: pointer;
+	transition: background var(--qb-dur-fast) var(--qb-ease),
+		border-color var(--qb-dur-fast) var(--qb-ease),
+		transform var(--qb-dur-fast) var(--qb-ease);
 }
 
 .demo-card:active {
 	background: #F0F5FF;
-	border-color: #3B7CFF;
+	border-color: var(--qb-primary);
 	transform: scale(0.97);
 }
 
 .demo-role {
-	font-size: 24rpx;
-	color: #6B7280;
+	font-size: var(--qb-fs-sm);
+	color: var(--qb-text-secondary);
 	margin-bottom: 4rpx;
 }
 
 .demo-account {
-	font-size: 26rpx;
+	font-size: var(--qb-fs-base);
 	font-weight: 600;
-	color: #3B7CFF;
+	color: var(--qb-primary-strong);
 }
 
 .init-link {
-	color: #6B7280;
-	font-size: 24rpx;
-	padding: 12rpx 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6rpx;
+	color: var(--qb-text-secondary);
+	font-size: var(--qb-fs-sm);
+	min-height: var(--qb-touch);
+	padding: 0 var(--qb-sp-4);
+	cursor: pointer;
+	border-radius: var(--qb-r-sm);
+	transition: background var(--qb-dur-fast) var(--qb-ease);
 }
 
-.init-icon {
-	margin-right: 4rpx;
+.init-link:active {
+	background: var(--qb-neutral-soft);
 }
 
 /* ===== PC 宽屏优化：顶部留白收紧、卡片层次增强 ===== */
@@ -403,7 +503,7 @@ function initData() {
 
 	.demo-card:hover {
 		background: #F0F5FF;
-		border-color: #3B7CFF;
+		border-color: var(--qb-primary);
 	}
 }
 </style>
