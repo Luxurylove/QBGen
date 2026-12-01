@@ -42,6 +42,7 @@ const PATHS = {
 	alert: '<path d="M12 4.3L2.9 19.9h18.2z"/><path d="M12 10v4.1"/><path d="M12 17.1h.01"/>',
 	edit: '<path d="M4 20.2h4.1L18.6 9.7l-4.1-4.1L4 16.1z"/><path d="M14.2 5.9l4.1 4.1"/>',
 	chevron: '<path d="M6.2 9.4L12 15.2l5.8-5.8"/>',
+	refresh: '<path d="M19.9 12a7.9 7.9 0 1 1-2.3-5.6"/><path d="M19.9 3.8v4.7h-4.7"/>',
 	'lock-open': '<rect x="4.9" y="10.6" width="14.2" height="9.9" rx="2.1"/><path d="M8.4 10.6V7.9a3.6 3.6 0 0 1 7-.9"/><path d="M12 14.4v2.6"/>',
 	'chevron-left': '<path d="M14.6 5.6L8.2 12l6.4 6.4"/>',
 	logout: '<path d="M9.4 20.4H5.2a1.5 1.5 0 0 1-1.5-1.5V5.1a1.5 1.5 0 0 1 1.5-1.5h4.2"/><path d="M15.4 16.4l4.4-4.4-4.4-4.4"/><path d="M19.8 12H9.6"/>'
